@@ -12,6 +12,7 @@ The central research question is **“What is the best way to evaluate a RAG res
 
 - [What you can do](#what-you-can-do)
 - [How it works](#how-it-works)
+- [Technology Stack](#technology-stack)
 - [Quick start](#quick-start)
 - [Using the application](#using-the-application)
 - [Project architecture](#project-architecture)
@@ -46,6 +47,25 @@ The central research question is **“What is the best way to evaluate a RAG res
 3. **Save the interaction:** Store conversations, answers, retrieval evidence, model settings, and provenance where applicable.
 4. **Evaluate answers:** Run reviewed Gold Standard questions through the same answer pipeline, then inspect automatic metrics and human reviews.
 5. **Compare results:** Compare runs under controlled changes in retrieval method, top-k, model, or corpus configuration.
+
+
+## Technology Stack
+
+| Category | Technologies | Purpose |
+| --- | --- | --- |
+| **Frontend** | HTML, CSS, JavaScript, jQuery, Bootstrap | Responsive user interface and browser interactions. |
+| **Web Backend** | PHP 8.3+ | API endpoints, authentication, session management, and Python process orchestration. |
+| **RAG Engine** | Python 3.11+ | Document ingestion, retrieval, answer generation, and evaluation. |
+| **Relational Database** | MySQL 8.x | Stores documents, user accounts, conversations, generated answers, and evaluation results. |
+| **Vector Database** | ChromaDB | Stores document embeddings for semantic similarity search. |
+| **Embedding Model** | `all-MiniLM-L6-v2` | Converts document chunks and queries into numerical vectors. |
+| **AI Models** | Google Gemini, Ollama | Configurable answer generation and multimodal visual analysis. |
+| **Document Processing** | PyMuPDF, python-docx, python-pptx | Extracts text, tables, and supported visual elements from documents. |
+| **Retrieval Methods** | MySQL FULLTEXT (lexical), Chroma vector search (semantic), Hybrid RRF | Keyword, semantic, and combined retrieval. |
+| **Evaluation** | Python evaluators, RAGAS, LLM-as-judge | Automated RAG evaluation and performance comparison. |
+
+The application is designed for **local development and research**, using PHP's built-in development server and locally configured MySQL and ChromaDB storage.
+
 
 ## Quick start
 

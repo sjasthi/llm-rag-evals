@@ -3248,7 +3248,7 @@ function applicableEvaluators(methodKey, response, results) {
         })
     );
 
-    return evaluatorCatalog.filter(function (evaluator) {
+    return dashboardEvaluatorCatalog.filter(function (evaluator) {
         if (evaluatorMethodKey(evaluator) !== methodKey) {
             return false;
         }

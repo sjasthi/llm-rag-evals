@@ -16,7 +16,8 @@ ChromaDB runs through the Python client; **you do not need to start a separate C
 
 ## Inspect the database
 
-Use the read-only developer utility [`scripts/inspect_chroma.py`](../scripts/inspect_chroma.py). From the **repository root**, activate your Python environment and run:
+Use the read-only developer utility [inspect_chroma.py](../../scripts/inspect_chroma.py).
+From the **repository root**, activate your Python environment and run:
 
 ```bash
 # Display five stored chunks and their metadata

@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from io import StringIO
 from contextlib import redirect_stdout
+import sys
 
 import pymupdf
 from settings import Settings
@@ -155,7 +156,8 @@ def process_pdf(
                 except Exception as error:
                     print(
                         f"Warning: visual extraction failed on page "
-                        f"{page_number}, xref {xref}: {error}"
+                        f"{page_number}, xref {xref}: {error}",
+                        file=sys.stderr,
                     )
                     continue
 
@@ -182,7 +184,8 @@ def process_pdf(
                 except Exception as error:
                     print(
                         f"Warning: vector visual extraction failed on page "
-                        f"{page_number}: {error}"
+                        f"{page_number}: {error}",
+                        file=sys.stderr,
                     )
 
                 else:

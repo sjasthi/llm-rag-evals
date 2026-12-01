@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import sys
 
 from pptx import Presentation
 from pptx.enum.shapes import MSO_SHAPE_TYPE
@@ -107,7 +108,8 @@ def process_pptx(
                     except Exception as error:
                         print(
                             "Warning: PPTX image analysis failed "
-                            f"on slide {slide_number}: {error}"
+                            f"on slide {slide_number}: {error}",
+                            file=sys.stderr,
                         )
                         continue
 

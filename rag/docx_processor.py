@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import sys
 
 from docx import Document
 from docx.table import Table
@@ -121,7 +122,8 @@ def process_docx(
                                 except Exception as error:
                                     print(
                                         "Warning: DOCX image analysis failed "
-                                        f"for {relationship_id}: {error}"
+                                        f"for {relationship_id}: {error}",
+                                        file=sys.stderr,
                                     )
                                     continue
 

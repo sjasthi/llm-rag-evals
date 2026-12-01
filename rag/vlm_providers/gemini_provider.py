@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import time
+import sys
 
 from google import genai
 from google.genai import types
@@ -77,7 +78,8 @@ class GeminiVLMProvider:
                     print(
                         f"Warning: Gemini visual analysis attempt "
                         f"{attempt} failed temporarily. "
-                        f"Retrying in {wait_seconds} seconds..."
+                        f"Retrying in {wait_seconds} seconds...",
+                        file=sys.stderr,
                     )
 
                     time.sleep(wait_seconds)

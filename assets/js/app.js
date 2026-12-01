@@ -3295,6 +3295,23 @@ function applicableEvaluators(methodKey, response, results) {
         return details.length ? details.join(" · ") : "No failures, skips, or missing methods";
     }
 
+    function hideUnrunChatEvaluationMethod(methodKey, response, results) {
+        // Saved Chat / standalone answers have no Gold Standard run.
+        // Show only AI Citation Analysis and Human Review by default.
+        // Historical results remain visible if they exist for other methods.
+        const isChatResponse =
+            (response.run_id === null || response.run_id === undefined) &&
+            !hasGoldStandardReference(response);
+
+        const hasHistoricalResults = (results || []).some(function (result) {
+            return evaluatorMethodKey(result) === methodKey;
+        });
+
+        return isChatResponse &&
+            methodKey !== "citation" &&
+            !hasHistoricalResults;
+    }
+
     function renderEvaluationMethodSummary(data) {
         const results = data.results || [];
         const reviews = data.human_reviews || [];
@@ -3316,10 +3333,15 @@ function applicableEvaluators(methodKey, response, results) {
                 return evaluatorMethodKey(result) === definition.key;
             });
 
+            if (hideUnrunChatEvaluationMethod(definition.key, response, results)) {
+                return;
+            }
+
             if (definition.key === "citation" &&
             hideUnrunCitationAnalysis(response, results)) {
             return;
             }
+
             const eligibleMethods = applicableEvaluators(
                 definition.key,
                 response,
@@ -5321,6 +5343,10 @@ function applicableEvaluators(methodKey, response, results) {
             const methodResults = results.filter(function (result) {
                 return evaluatorMethodKey(result) === method.key;
             });
+
+            if (hideUnrunChatEvaluationMethod(method.key, response, results)) {
+                return;
+            }
 
             if (method.key === "citation" &&
                 hideUnrunCitationAnalysis(response, results)) {

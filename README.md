@@ -434,6 +434,7 @@ The following enhancements could extend RAG EVAL 2.0's capabilities, improve rel
 
 ### Development
 - [Setup and Troubleshooting Guide](docs/V2%20docs/RAG_EVAL_2_0_Developer_Guide.md) — installation instructions, environment configuration, application verification, and troubleshooting.
+- [ChromaDB Guide](rag/chroma/CHROMADB_README.md) — Learn how ChromaDB stores embeddings, supports semantic search, and how to inspect its records.
 - [License](LICENSE) — repository license.**
 
 ---

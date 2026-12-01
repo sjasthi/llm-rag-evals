@@ -3240,6 +3240,20 @@ $(function () {
         response.is_answerable !== undefined;
 }
 
+function hideUnrunCitationAnalysis(response, results) {
+    // Gold Standard runs do not currently offer these optional checks.
+    // Keep historical citation-analysis results visible if they exist.
+    const isGoldStandardRun = response.run_id !== null &&
+        response.run_id !== undefined &&
+        hasGoldStandardReference(response);
+
+    const hasCitationResults = (results || []).some(function (result) {
+        return evaluatorMethodKey(result) === "citation";
+    });
+
+    return isGoldStandardRun && !hasCitationResults;
+}
+
 function applicableEvaluators(methodKey, response, results) {
     const hasReference = hasGoldStandardReference(response);
     const historicalKeys = new Set(
@@ -3302,6 +3316,10 @@ function applicableEvaluators(methodKey, response, results) {
                 return evaluatorMethodKey(result) === definition.key;
             });
 
+            if (definition.key === "citation" &&
+            hideUnrunCitationAnalysis(response, results)) {
+            return;
+            }
             const eligibleMethods = applicableEvaluators(
                 definition.key,
                 response,
@@ -5303,6 +5321,11 @@ function applicableEvaluators(methodKey, response, results) {
             const methodResults = results.filter(function (result) {
                 return evaluatorMethodKey(result) === method.key;
             });
+
+            if (method.key === "citation" &&
+                hideUnrunCitationAnalysis(response, results)) {
+                return;
+            }
 
             const catalogMethods = applicableEvaluators(
                 method.key,

@@ -23,6 +23,7 @@ The central research question is **“What is the best way to evaluate a RAG res
 - [Testing](#testing)
 - [Project structure](#project-structure)
 - [Security and limitations](#security-and-limitations)
+- [Possible Improvements](#possible-improvements)
 - [Documentation and research evidence](#documentation-and-research-evidence)
 
 ## What you can do
@@ -382,6 +383,40 @@ llm-rag-evals/
 - **Scope:** This is a source-grounded research chatbot and evaluation tool; it is not an autonomous agent or an official university information system.
 
 Never commit `.env`, API credentials, database passwords, runtime uploads, or private user data.
+
+
+## Possible Improvements
+
+The following enhancements could extend RAG EVAL 2.0's capabilities, improve reliability, and support future development.
+
+### 1. Audio File Ingestion
+
+**Objective:** Extend multimodal ingestion to support audio formats such as MP3, WAV, and M4A.
+
+**Proposed Algorithm:**
+1. **Upload:** Accept an audio file and validate its format, size, and duration.
+2. **Transcribe:** Use an Automatic Speech Recognition (ASR) model, such as Whisper, to convert spoken audio into text.
+3. **Save:** Store the transcript as a `.txt` file and preserve the original audio source information.
+4. **Extract:** Create document elements from transcript segments, retaining timestamps where available.
+5. **Chunk:** Process the extracted text using the existing document chunking pipeline.
+6. **Index:** Generate embeddings and store searchable chunks in MySQL and ChromaDB.
+7. **Retrieve:** Allow users to ask questions about audio content through the existing RAG retrieval and answer-generation workflows.
+
+**Expected Benefit:** Enables users to retrieve information from recorded lectures, presentations, interviews, and other spoken content without developing a separate RAG pipeline.
+
+### 2. Asynchronous Processing
+
+**Objective:** Improve responsiveness during long-running document ingestion, answer generation, and evaluation.
+
+**Proposed Algorithm:**
+1. Receive a processing request and assign a unique job ID.
+2. Store the job with a pending status.
+3. Execute the task using a background worker.
+4. Update the job's status and progress as processing continues.
+5. Allow the frontend to check progress and display results when completed.
+
+**Expected Benefit:** Prevents lengthy operations from blocking web requests and improves application responsiveness.
+
 
 ## Documentation and research evidence
 

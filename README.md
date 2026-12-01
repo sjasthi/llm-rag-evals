@@ -4,7 +4,19 @@
 
 RAG EVAL 2.0 is an ICS 499 capstone project built around Metropolitan State University student-information documents. It lets users ask source-grounded questions, inspect retrieved evidence, manage a document library, maintain a reviewed answer key, and compare how different retrieval and evaluation methods perform.
 
-The central research question is **“What is the best way to evaluate a RAG response?”** The project treats evaluation as a combination of complementary evidence—not a single universal score.
+The central research question is **“What is the best way to evaluate a RAG response?”** The project treats evaluation as a combination of complementary evidence—not a single universal score.  
+
+### Version 2.0 Development Goals
+
+Building upon the original RAG EVAL system, Version 2.0 focused on implementing three major capabilities:
+
+1. **Multimodal Document Ingestion:** Support multiple file formats, including PDF, DOCX, PPTX, TXT, Markdown, PNG, and JPEG. Extract text, tables, images, and diagrams into standardized document elements for chunking, indexing, and retrieval.
+
+2. **Multi-User Support:** Introduce user authentication, account management, and user-specific conversation and evaluation histories, allowing multiple users to independently interact with the application.
+
+3. **Multi-Turn Conversations:** Enable context-aware follow-up questions by maintaining conversation history and using previous messages to improve retrieval and answer generation.
+
+Together, these enhancements expand the system's ability to process diverse information sources, support multiple users, and maintain conversational context while preserving its primary focus on evaluating RAG response quality.
 
 > **Project status:** A locally hosted research and demonstration application, not an official Metropolitan State University service. Its answers depend on the indexed documents and should be checked against official sources for consequential decisions.
 
